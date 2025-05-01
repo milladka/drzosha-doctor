@@ -26,9 +26,9 @@ export default function ProfilePage() {
                 if (!res.data.error) {
                     setData((prev) => ({
                         ...prev,
-                        address: res.data.data.address,
-                        phones: res.data.data.phones,
-                        content: res.data.data.content.replace(/&zwnj;/g, ' '),
+                        address: res.data.data.address ? res.data.data.address : '',
+                        phones: res.data.data.phones ? res.data.data.phones : '',
+                        content: res.data.data.content ? res.data.data.content.replace(/&zwnj;/g, ' ') : '',
                         firstLoading: false,
                     }))
                 }
@@ -93,7 +93,7 @@ export default function ProfilePage() {
                 </div>
                 <div className="col-span-2">
                     <label className="text-xs text-slate-500 mb-2 px-1 block">محتوای درباره دکتر</label>
-                    <textarea style={{whiteSpace: 'pre-line'}} rows={15} className="block w-full p-2 rounded border text-sm outline-none leading-7" defaultValue={data.content} onChange={(e) => setData((prev) => ({ ...prev, content: e.target.value }))} ></textarea>
+                    <textarea style={{ whiteSpace: 'pre-line' }} rows={15} className="block w-full p-2 rounded border text-sm outline-none leading-7" defaultValue={data.content} onChange={(e) => setData((prev) => ({ ...prev, content: e.target.value }))} ></textarea>
                 </div>
                 <div></div>
                 <div>
